@@ -1,618 +1,443 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXION INNOVATIONS — Built for Tomorrow</title>
-  <!-- Google Fonts: Montserrat (Headings) & Inter (Body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              950: '#040B18',
-              900: '#061124',
-              850: '#0A1933',
-              800: '#0F2242',
-            },
-            silver: {
-              100: '#F1F5F9',
-              200: '#DCE3EC',
-              400: '#94A3B8',
-            },
-            gold: {
-              300: '#E8C97A',
-              400: '#D4A84F',
-              500: '#B88D38',
-              600: '#8F6C25',
-            }
-          },
-          fontFamily: {
-            heading: ['Montserrat', 'sans-serif'],
-            sans: ['Inter', 'sans-serif'],
-          }
-        }
-      }
+import React, { useEffect, useState } from 'react';
+
+const SERVICES = [
+  {
+    title: 'Web, App & Software Development',
+    desc: 'Custom web platforms, native and cross-platform mobile apps, and resilient enterprise software built for scale.',
+  },
+  {
+    title: 'FinTech Solutions',
+    desc: 'Cross-border payment orchestration, multi-currency ledgers, FX quote workflows, and compliant settlement APIs.',
+  },
+  {
+    title: 'Cybersecurity',
+    desc: 'Zero-trust architecture, threat monitoring, encryption standards, and proactive vulnerability governance.',
+  },
+  {
+    title: 'Artificial Intelligence',
+    desc: 'Applied automation, document intelligence, decision copilots, and production ML pipelines.',
+  },
+  {
+    title: 'Cloud & IT Infrastructure',
+    desc: 'Multi-region cloud engineering, Kubernetes operations, infrastructure-as-code, and resilient networking.',
+  },
+  {
+    title: 'Data Analytics',
+    desc: 'Unified warehousing, real-time telemetry, executive reporting, and governed analytics platforms.',
+  },
+];
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export default function App() {
+  const [formState, setFormState] = useState({
+    name: '',
+    email: '',
+    service: SERVICES[0].title,
+    message: '',
+  });
+  const [status, setStatus] = useState(null); // { type: 'success' | 'error', text: string }
+
+  // Dynamically load Montserrat and Inter from Google Fonts
+  useEffect(() => {
+    const id = 'nexion-google-fonts';
+    if (!document.getElementById(id)) {
+      const link = document.createElement('link');
+      link.id = id;
+      link.rel = 'stylesheet';
+      link.href =
+        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap';
+      document.head.appendChild(link);
     }
-  </script>
-  <style>
-    body {
-      background-color: #061124;
-      color: #DCE3EC;
-      font-family: 'Inter', sans-serif;
-    }
+  }, []);
 
-    /* Subtle radial depth background for enterprise polish */
-    .bg-celestial {
-      background:
-        radial-gradient(circle at 50% 0%, rgba(212, 168, 79, 0.08) 0%, rgba(6, 17, 36, 0) 48%),
-        radial-gradient(circle at 85% 30%, rgba(220, 227, 236, 0.03) 0%, rgba(6, 17, 36, 0) 40%),
-        #061124;
-    }
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormState((prev) => ({ ...prev, [name]: value }));
+  };
 
-    /* Restrained metallic gradients */
-    .text-gold-metallic {
-      background: linear-gradient(135deg, #F0D68A 0%, #D4A84F 50%, #A97E2E 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-    .text-silver-metallic {
-      background: linear-gradient(180deg, #FFFFFF 0%, #DCE3EC 60%, #9FB0C4 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    const name = formState.name.trim();
+    const email = formState.email.trim();
+    const message = formState.message.trim();
 
-    .btn-gold {
-      background: linear-gradient(135deg, #E3BE6A 0%, #D4A84F 55%, #B88D38 100%);
-      color: #040B18;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-    .btn-gold:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 24px -6px rgba(212, 168, 79, 0.35);
-    }
-
-    /* Subtle card hover elevation */
-    .card-nexion {
-      background: linear-gradient(180deg, rgba(15, 34, 66, 0.55) 0%, rgba(10, 25, 51, 0.7) 100%);
-      border: 1px solid rgba(220, 227, 236, 0.09);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .card-nexion:hover {
-      transform: translateY(-4px);
-      border-color: rgba(212, 168, 79, 0.38);
-      box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.65);
-    }
-
-    /* Hairline gold divider */
-    .divider-gold {
-      background: linear-gradient(90deg, rgba(212,168,79,0) 0%, rgba(212,168,79,0.55) 50%, rgba(212,168,79,0) 100%);
-    }
-
-    /* Subtle scrolled navbar backdrop */
-    .nav-scrolled {
-      background-color: rgba(6, 17, 36, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(212, 168, 79, 0.16);
-    }
-  </style>
-</head>
-<body class="bg-celestial antialiased selection:bg-gold-400/30 selection:text-silver-100 overflow-x-hidden">
-
-  <!-- ===================================================================== -->
-  <!-- 1. FIXED TOP NAVIGATION BAR                                           -->
-  <!-- ===================================================================== -->
-  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-silver-200/5 bg-navy-900/70 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
-      <!-- Brand Lockup with Inline Geometric 'N' Emblem -->
-      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
-        <svg class="w-9 h-9 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NEXION Emblem">
-          <defs>
-            <linearGradient id="nSilver" x1="6" y1="10" x2="28" y2="42" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="100%" stop-color="#94A3B8"/>
-            </linearGradient>
-            <linearGradient id="nGold" x1="16" y1="6" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#F0D68A"/>
-              <stop offset="55%" stop-color="#D4A84F"/>
-              <stop offset="100%" stop-color="#9B752A"/>
-            </linearGradient>
-          </defs>
-          <!-- Upward Apex / Zion Peak -->
-          <path d="M24 5L29 14H19L24 5Z" fill="url(#nGold)"/>
-          <!-- Interlocked Geometric N -->
-          <path d="M10 38V14L27 36V14" stroke="url(#nSilver)" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/>
-          <path d="M21 38L38 16V38" stroke="url(#nGold)" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
-          <!-- Precision Star Point -->
-          <circle cx="24" cy="2" r="1.4" fill="#F0D68A"/>
-        </svg>
-        <div class="flex flex-col leading-none">
-          <span class="font-heading font-bold tracking-[0.2em] text-base sm:text-lg text-silver-metallic">NEXION</span>
-          <span class="font-heading font-medium tracking-[0.34em] text-[9px] sm:text-[10px] text-gold-400/90 mt-1">INNOVATIONS</span>
-        </div>
-      </a>
-
-      <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-silver-200/80">
-        <a href="#about" class="hover:text-gold-300 transition-colors">About</a>
-        <a href="#solutions" class="hover:text-gold-300 transition-colors">Solutions</a>
-        <a href="#contact" class="hover:text-gold-300 transition-colors">Contact</a>
-      </nav>
-
-      <!-- Desktop CTA & Mobile Toggle -->
-      <div class="flex items-center gap-3">
-        <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg border border-gold-400/60 text-gold-300 text-xs font-heading font-semibold tracking-[0.14em] uppercase hover:bg-gold-400/10 transition-colors">
-          Get Started
-        </a>
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg border border-silver-200/15 text-silver-200 hover:border-gold-400/50 transition-colors">
-          <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
-          </svg>
-          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden bg-navy-950/95 border-t border-silver-200/10 px-6 py-5 space-y-4">
-      <a href="#about" class="block text-sm font-medium text-silver-200 hover:text-gold-300 py-1">About</a>
-      <a href="#solutions" class="block text-sm font-medium text-silver-200 hover:text-gold-300 py-1">Solutions</a>
-      <a href="#contact" class="block text-sm font-medium text-silver-200 hover:text-gold-300 py-1">Contact</a>
-      <a href="#contact" class="mt-2 inline-flex w-full items-center justify-center px-5 py-3 rounded-lg border border-gold-400/70 text-gold-300 text-xs font-heading font-semibold tracking-[0.14em] uppercase">
-        Get Started
-      </a>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- ===================================================================== -->
-    <!-- 2. CENTERED HERO SECTION                                              -->
-    <!-- ===================================================================== -->
-    <section class="relative pt-36 pb-24 sm:pt-44 sm:pb-32 px-5 sm:px-8 overflow-hidden">
-      <!-- Subtle geometric horizon lines -->
-      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-px divider-gold opacity-40"></div>
-
-      <div class="max-w-4xl mx-auto text-center relative z-10">
-        <!-- Subtle Celestial Star / Ray SVG Accent -->
-        <div class="flex flex-col items-center mb-8">
-          <svg class="w-10 h-10 text-gold-400" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <line x1="32" y1="2" x2="32" y2="62" stroke="url(#rayVert)" stroke-width="1.2"/>
-            <line x1="2" y1="32" x2="62" y2="32" stroke="url(#rayHorz)" stroke-width="1.2"/>
-            <path d="M32 19L35.2 28.8L45 32L35.2 35.2L32 45L28.8 35.2L19 32L28.8 28.8L32 19Z" fill="#E8C97A"/>
-            <circle cx="32" cy="32" r="2.2" fill="#FFFFFF"/>
-            <defs>
-              <linearGradient id="rayVert" x1="32" y1="2" x2="32" y2="62" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#D4A84F" stop-opacity="0"/>
-                <stop offset="50%" stop-color="#E8C97A" stop-opacity="0.9"/>
-                <stop offset="100%" stop-color="#D4A84F" stop-opacity="0"/>
-              </linearGradient>
-              <linearGradient id="rayHorz" x1="2" y1="32" x2="62" y2="32" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#D4A84F" stop-opacity="0"/>
-                <stop offset="50%" stop-color="#E8C97A" stop-opacity="0.9"/>
-                <stop offset="100%" stop-color="#D4A84F" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-          </svg>
-          <span class="mt-4 inline-flex items-center gap-2 text-[11px] font-heading font-semibold uppercase tracking-[0.28em] text-gold-300/90">
-            Nexus &bull; Zion &bull; Enterprise Technology
-          </span>
-        </div>
-
-        <!-- Company Motto -->
-        <p class="mb-4 font-heading text-xs sm:text-sm font-semibold uppercase tracking-[0.38em] text-gold-metallic">
-          The Next Is Now
-        </p>
-
-        <!-- Main Headline -->
-        <h1 class="font-heading font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] text-silver-metallic">
-          Built for <span class="text-gold-metallic">Tomorrow</span>
-        </h1>
-
-        <!-- Concise Subheadline -->
-        <p class="mt-6 max-w-2xl mx-auto text-base sm:text-lg text-silver-200/80 leading-relaxed">
-          NEXION INNOVATIONS unites <span class="text-silver-100 font-medium">Nexus</span>—seamless global connectivity—with
-          <span class="text-silver-100 font-medium">Zion</span>—enduring vision and purpose—to engineer resilient financial rails, cloud infrastructure, and intelligent enterprise systems.
-        </p>
-
-        <!-- Primary & Secondary CTAs -->
-        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="#solutions" class="btn-gold w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg font-heading font-semibold text-xs uppercase tracking-[0.16em]">
-            Explore Solutions
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-            </svg>
-          </a>
-          <a href="#about" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-lg border border-silver-200/25 text-silver-200 hover:border-silver-200/60 hover:text-white font-heading font-semibold text-xs uppercase tracking-[0.16em] transition-colors">
-            Our Story
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 3. ABOUT / ORIGIN SECTION (NEXUS + ZION)                              -->
-    <!-- ===================================================================== -->
-    <section id="about" class="py-20 sm:py-28 px-5 sm:px-8">
-      <div class="max-w-7xl mx-auto">
-        <div class="max-w-2xl mb-14">
-          <p class="font-heading text-xs font-semibold uppercase tracking-[0.26em] text-gold-400">Our Origin &amp; Philosophy</p>
-          <h2 class="mt-3 font-heading font-semibold text-3xl sm:text-4xl text-silver-metallic tracking-tight">
-            Where Connectivity Meets Purpose
-          </h2>
-          <p class="mt-4 text-silver-200/75 leading-relaxed">
-            Every system we architect is grounded in a simple conviction: modern technology should connect people across borders while upholding clarity, security, and long-term human value.
-          </p>
-        </div>
-
-        <!-- Three Sleek Dark-Navy Cards with Thin Gold Top Borders -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          <!-- Card 1: Nexus -->
-          <div class="card-nexion rounded-xl p-8 border-t-2 border-t-gold-400">
-            <span class="font-heading text-xs font-semibold tracking-[0.22em] text-gold-400/90 uppercase">01 &bull; Nexus</span>
-            <h3 class="mt-3 font-heading font-semibold text-xl text-silver-100">Connected Architecture</h3>
-            <p class="mt-3 text-sm text-silver-200/75 leading-relaxed">
-              We build the connective tissue of modern commerce—interoperable APIs, multi-currency payment corridors, and low-latency enterprise networks designed to operate reliably at global scale.
-            </p>
-          </div>
-
-          <!-- Card 2: Zion -->
-          <div class="card-nexion rounded-xl p-8 border-t-2 border-t-gold-400">
-            <span class="font-heading text-xs font-semibold tracking-[0.22em] text-gold-400/90 uppercase">02 &bull; Zion</span>
-            <h3 class="mt-3 font-heading font-semibold text-xl text-silver-100">Vision &amp; Integrity</h3>
-            <p class="mt-3 text-sm text-silver-200/75 leading-relaxed">
-              Engineering without direction creates noise. Zion represents our standard of craftsmanship, institutional trust, and forward-looking stewardship across every platform we deliver.
-            </p>
-          </div>
-
-          <!-- Card 3: Nexion -->
-          <div class="card-nexion rounded-xl p-8 border-t-2 border-t-gold-400">
-            <span class="font-heading text-xs font-semibold tracking-[0.22em] text-gold-400/90 uppercase">03 &bull; Nexion</span>
-            <h3 class="mt-3 font-heading font-semibold text-xl text-silver-100">Measured Execution</h3>
-            <p class="mt-3 text-sm text-silver-200/75 leading-relaxed">
-              The fusion of ambition and precision. We partner with ambitious organizations to turn complex technical roadmaps into secure, auditable, and enduring production software.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 4. CORE SOLUTIONS / CAPABILITIES GRID                                 -->
-    <!-- ===================================================================== -->
-    <section id="solutions" class="py-20 sm:py-28 px-5 sm:px-8 bg-navy-950/60 border-y border-silver-200/5">
-      <div class="max-w-7xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-16">
-          <p class="font-heading text-xs font-semibold uppercase tracking-[0.26em] text-gold-400">Core Capabilities</p>
-          <h2 class="mt-3 font-heading font-semibold text-3xl sm:text-4xl text-silver-metallic tracking-tight">
-            Engineered for Enterprise Clarity
-          </h2>
-          <p class="mt-4 text-silver-200/75 leading-relaxed">
-            Modular platforms and advisory engineering tailored for high-trust financial institutions, fintechs, and global enterprises.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          <!-- Service 1: Web, App & Software Development -->
-          <article class="card-nexion rounded-xl p-8 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-lg bg-gold-400/10 border border-gold-400/30 flex items-center justify-center text-gold-300 mb-6">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>
-                </svg>
-              </div>
-              <h3 class="font-heading font-semibold text-xl text-silver-100">Web, App &amp; Software Development</h3>
-              <p class="mt-3 text-sm text-silver-200/75 leading-relaxed">
-                End-to-end web development, native and cross-platform mobile app creation, and bespoke enterprise software engineered for performance, maintainability, and scale.
-              </p>
-            </div>
-            <div class="mt-6 pt-5 border-t border-silver-200/10 flex items-center justify-between text-xs font-heading uppercase tracking-[0.16em] text-gold-300/90">
-              <span>Digital Product Engineering</span>
-              <span>01</span>
-            </div>
-          </article>
-
-          <!-- Service 2: FinTech Solutions -->
-          <article class="card-nexion rounded-xl p-8 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-lg bg-gold-400/10 border border-gold-400/30 flex items-center justify-center text-gold-300 mb-6">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z"/>
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18"/>
-                </svg>
-              </div>
-              <h3 class="font-heading font-semibold text-xl text-silver-100">FinTech Solutions</h3>
-              <p class="mt-3 text-sm text-silver-200/75 leading-relaxed">
-                Orchestrate cross-border payment rails, real-time FX quoting, digital wallets, double-entry ledgers, and idempotent webhook reconciliation across global corridors.
-              </p>
-            </div>
-            <div class="mt-6 pt-5 border-t border-silver-200/10 flex items-center justify-between text-xs font-heading uppercase tracking-[0.16em] text-gold-300/90">
-              <span>Payments &amp; Financial Rails</span>
-              <span>02</span>
-            </div>
-          </article>
-
-          <!-- Service 3: Cybersecurity -->
-          <article class="card-nexion rounded-xl p-8 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-lg bg-gold-400/10 border border-gold-400/30 flex items-center justify-center text-gold-300 mb-6">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v6c0 4.5-3 8.2-7 9-4-.8-7-4.5-7-9V6l7-3z"/>
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
-                </svg>
-              </div>
-              <h3 class="font-heading font-semibold text-xl text-silver-100">Cybersecurity</h3>
-              <p class="mt-3 text-sm text-silver-200/75 leading-relaxed">
-                End-to-end encryption, zero-trust access controls, cryptographic API signing, vulnerability assessments, and regulatory compliance readiness for high-trust systems.
-              </p>
-            </div>
-            <div class="mt-6 pt-5 border-t border-silver-200/10 flex items-center justify-between text-xs font-heading uppercase tracking-[0.16em] text-gold-300/90">
-              <span>Zero-Trust Governance</span>
-              <span>03</span>
-            </div>
-          </article>
-
-          <!-- Service 4: Artificial Intelligence -->
-          <article class="card-nexion rounded-xl p-8 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-lg bg-gold-400/10 border border-gold-400/30 flex items-center justify-center text-gold-300 mb-6">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 7h10v10H7V7z"/>
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 10h4v4h-4v-4z"/>
-                </svg>
-              </div>
-              <h3 class="font-heading font-semibold text-xl text-silver-100">Artificial Intelligence</h3>
-              <p class="mt-3 text-sm text-silver-200/75 leading-relaxed">
-                Applied AI systems for intelligent workflow automation, real-time fraud and risk scoring, predictive modeling, and domain-specific enterprise copilots.
-              </p>
-            </div>
-            <div class="mt-6 pt-5 border-t border-silver-200/10 flex items-center justify-between text-xs font-heading uppercase tracking-[0.16em] text-gold-300/90">
-              <span>Applied Machine Intelligence</span>
-              <span>04</span>
-            </div>
-          </article>
-
-          <!-- Service 5: Cloud & IT Infrastructure -->
-          <article class="card-nexion rounded-xl p-8 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-lg bg-gold-400/10 border border-gold-400/30 flex items-center justify-center text-gold-300 mb-6">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/>
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 8h.01M8 16h.01"/>
-                </svg>
-              </div>
-              <h3 class="font-heading font-semibold text-xl text-silver-100">Cloud &amp; IT Infrastructure</h3>
-              <p class="mt-3 text-sm text-silver-200/75 leading-relaxed">
-                Multi-region containerized architectures, automated CI/CD pipelines, DevOps orchestration, and resilient cloud foundations built for mission-critical uptime.
-              </p>
-            </div>
-            <div class="mt-6 pt-5 border-t border-silver-200/10 flex items-center justify-between text-xs font-heading uppercase tracking-[0.16em] text-gold-300/90">
-              <span>Distributed Systems</span>
-              <span>05</span>
-            </div>
-          </article>
-
-          <!-- Service 6: Data Analytics -->
-          <article class="card-nexion rounded-xl p-8 flex flex-col justify-between">
-            <div>
-              <div class="w-12 h-12 rounded-lg bg-gold-400/10 border border-gold-400/30 flex items-center justify-center text-gold-300 mb-6">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16M7 16V9m5 7V5m5 11v-6"/>
-                </svg>
-              </div>
-              <h3 class="font-heading font-semibold text-xl text-silver-100">Data Analytics</h3>
-              <p class="mt-3 text-sm text-silver-200/75 leading-relaxed">
-                Modern data pipelines, executive telemetry dashboards, automated reconciliation reporting, and actionable intelligence that turn raw data into decisive strategy.
-              </p>
-            </div>
-            <div class="mt-6 pt-5 border-t border-silver-200/10 flex items-center justify-between text-xs font-heading uppercase tracking-[0.16em] text-gold-300/90">
-              <span>Business Intelligence</span>
-              <span>06</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 5. INTERACTIVE CONTACT / CONSULTATION SECTION                         -->
-    <!-- ===================================================================== -->
-    <section id="contact" class="py-20 sm:py-28 px-5 sm:px-8 border-t border-silver-200/5">
-      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        <!-- Left Copy Column -->
-        <div class="lg:col-span-5">
-          <p class="font-heading text-xs font-semibold uppercase tracking-[0.26em] text-gold-400">Consultation &amp; Inquiries</p>
-          <h2 class="mt-3 font-heading font-semibold text-3xl sm:text-4xl text-silver-metallic tracking-tight">
-            Build What Comes Next With Us
-          </h2>
-          <p class="mt-4 text-silver-200/75 leading-relaxed">
-            Whether you are integrating cross-border payment rails, modernizing core infrastructure, or exploring an enterprise partnership, our engineering leadership is ready to connect.
-          </p>
-
-          <div class="mt-10 space-y-5 text-sm">
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-gold-400/10 border border-gold-400/25 flex items-center justify-center text-gold-300 shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                </svg>
-              </div>
-              <div>
-                <p class="font-heading text-xs uppercase tracking-[0.16em] text-gold-300">Direct Desk</p>
-                <a href="mailto:nexioninnovations@gmail.com" class="mt-1 inline-block text-silver-100 hover:text-gold-300 transition-colors underline-offset-4 hover:underline">
-                  nexioninnovations@gmail.com
-                </a>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-lg bg-gold-400/10 border border-gold-400/25 flex items-center justify-center text-gold-300 shrink-0">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                </svg>
-              </div>
-              <div>
-                <p class="font-heading text-xs uppercase tracking-[0.16em] text-gold-300">Global Presence</p>
-                <p class="mt-1 text-silver-100">Remote-First &bull; Serving Global Enterprises</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Styled Inquiry Form -->
-        <div class="lg:col-span-7">
-          <form id="inquiry-form" class="card-nexion rounded-2xl p-6 sm:p-10 space-y-6">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <label for="name" class="block text-xs font-heading uppercase tracking-[0.16em] text-silver-200/80 mb-2">Full Name</label>
-                <input id="name" name="name" type="text" required placeholder="Alex Mercer"
-                  class="w-full rounded-lg bg-navy-950/80 border border-silver-200/15 px-4 py-3 text-sm text-silver-100 placeholder-silver-400/50 focus:outline-none focus:border-gold-400/80 transition-colors" />
-              </div>
-              <div>
-                <label for="email" class="block text-xs font-heading uppercase tracking-[0.16em] text-silver-200/80 mb-2">Work Email</label>
-                <input id="email" name="email" type="email" required placeholder="alex@company.com"
-                  class="w-full rounded-lg bg-navy-950/80 border border-silver-200/15 px-4 py-3 text-sm text-silver-100 placeholder-silver-400/50 focus:outline-none focus:border-gold-400/80 transition-colors" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div>
-                <label for="company" class="block text-xs font-heading uppercase tracking-[0.16em] text-silver-200/80 mb-2">Company</label>
-                <input id="company" name="company" type="text" placeholder="Organization Name"
-                  class="w-full rounded-lg bg-navy-950/80 border border-silver-200/15 px-4 py-3 text-sm text-silver-100 placeholder-silver-400/50 focus:outline-none focus:border-gold-400/80 transition-colors" />
-              </div>
-              <div>
-                <label for="interest" class="block text-xs font-heading uppercase tracking-[0.16em] text-silver-200/80 mb-2">Solution Interest</label>
-                <select id="interest" name="interest"
-                  class="w-full rounded-lg bg-navy-950/80 border border-silver-200/15 px-4 py-3 text-sm text-silver-100 focus:outline-none focus:border-gold-400/80 transition-colors">
-                  <option value="Web, App & Software Development">Web, App &amp; Software Development</option>
-                  <option value="FinTech Solutions">FinTech Solutions</option>
-                  <option value="Cybersecurity">Cybersecurity</option>
-                  <option value="Artificial Intelligence">Artificial Intelligence</option>
-                  <option value="Cloud & IT Infrastructure">Cloud &amp; IT Infrastructure</option>
-                  <option value="Data Analytics">Data Analytics</option>
-                  <option value="Strategic Partnership">Strategic Partnership</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label for="message" class="block text-xs font-heading uppercase tracking-[0.16em] text-silver-200/80 mb-2">Project Brief</label>
-              <textarea id="message" name="message" rows="4" required placeholder="Tell us about your objectives, timeline, or technical requirements..."
-                class="w-full rounded-lg bg-navy-950/80 border border-silver-200/15 px-4 py-3 text-sm text-silver-100 placeholder-silver-400/50 focus:outline-none focus:border-gold-400/80 transition-colors resize-none"></textarea>
-            </div>
-
-            <!-- Client-Side Feedback Message Box -->
-            <div id="form-feedback" class="hidden rounded-lg border border-gold-400/40 bg-gold-400/10 px-4 py-3 text-sm text-gold-300"></div>
-
-            <button type="submit" class="btn-gold w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg font-heading font-semibold text-xs uppercase tracking-[0.16em]">
-              Submit Inquiry
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
-              </svg>
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- 7. REFINED CORPORATE FOOTER                                           -->
-  <!-- ===================================================================== -->
-  <footer class="bg-navy-950 border-t border-gold-400/15 py-12 px-5 sm:px-8">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-      <!-- Footer Brand Lockup -->
-      <div class="flex flex-col items-center md:items-start gap-2">
-        <div class="flex items-center gap-3">
-          <svg class="w-7 h-7" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M24 5L29 14H19L24 5Z" fill="#D4A84F"/>
-            <path d="M10 38V14L27 36V14" stroke="#DCE3EC" stroke-width="3.6" stroke-linecap="square"/>
-            <path d="M21 38L38 16V38" stroke="#D4A84F" stroke-width="3.2" stroke-linecap="square"/>
-          </svg>
-          <div class="flex flex-col leading-none">
-            <span class="font-heading font-bold tracking-[0.2em] text-sm text-silver-100">NEXION</span>
-            <span class="font-heading font-medium tracking-[0.3em] text-[9px] text-gold-400/90 mt-1">INNOVATIONS</span>
-          </div>
-        </div>
-        <p class="font-heading text-[10px] font-medium uppercase tracking-[0.32em] text-gold-300/80">
-          The Next Is Now
-        </p>
-      </div>
-
-      <!-- Footer Links -->
-      <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-silver-200/65">
-        <a href="#about" class="hover:text-gold-300 transition-colors">About</a>
-        <a href="#solutions" class="hover:text-gold-300 transition-colors">Solutions</a>
-        <a href="#contact" class="hover:text-gold-300 transition-colors">Contact</a>
-        <a href="mailto:nexioninnovations@gmail.com" class="text-gold-300/90 hover:text-gold-300 transition-colors">nexioninnovations@gmail.com</a>
-      </div>
-
-      <!-- Copyright -->
-      <p class="text-xs text-silver-200/50">
-        &copy; <span id="year"></span> NEXION INNOVATIONS. All rights reserved.
-      </p>
-    </div>
-  </footer>
-
-  <!-- Minimal Interactive JavaScript -->
-  <script>
-    // Set current year in footer
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Navbar scroll styling
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 24) {
-        navbar.classList.add('nav-scrolled');
-      } else {
-        navbar.classList.remove('nav-scrolled');
-      }
-    });
-
-    // Mobile navigation toggle
-    const mobileBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const iconOpen = document.getElementById('icon-open');
-    const iconClose = document.getElementById('icon-close');
-
-    mobileBtn.addEventListener('click', () => {
-      const isHidden = mobileMenu.classList.toggle('hidden');
-      iconOpen.classList.toggle('hidden', !isHidden);
-      iconClose.classList.toggle('hidden', isHidden);
-    });
-
-    // Close mobile menu when a link is clicked
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        iconOpen.classList.remove('hidden');
-        iconClose.classList.add('hidden');
+    if (!name || !EMAIL_PATTERN.test(email) || !message) {
+      setStatus({
+        type: 'error',
+        text: 'Please complete your name, a valid email address, and project details.',
       });
+      return;
+    }
+
+    setStatus({
+      type: 'success',
+      text: 'Thank you. Your consultation request has been prepared for nexioninnovations@gmail.com.',
     });
 
-    // Inquiry form client-side submission feedback (no alert())
-    const form = document.getElementById('inquiry-form');
-    const feedback = document.getElementById('form-feedback');
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('name').value.trim();
-      const interest = document.getElementById('interest').value;
-
-      feedback.textContent = `Thank you, ${name}. Your inquiry regarding "${interest}" has been received. You can also reach us directly at nexioninnovations@gmail.com.`;
-      feedback.classList.remove('hidden');
-      form.reset();
+    setFormState({
+      name: '',
+      email: '',
+      service: SERVICES[0].title,
+      message: '',
     });
-  </script>
-</body>
-</html>
+  };
+
+  return (
+    <div className="nexion-root">
+      <style>{`
+        :root {
+          --navy: #061124;
+          --navy-elevated: #0c1b36;
+          --silver: #DCE3EC;
+          --silver-muted: #9fb0c7;
+          --gold: #D4A84F;
+          --border: rgba(220, 227, 236, 0.14);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        .nexion-root {
+          font-family: 'Inter', system-ui, -apple-system, sans-serif;
+          background: radial-gradient(circle at 50% 0%, #102447 0%, var(--navy) 58%);
+          color: var(--silver);
+          line-height: 1.6;
+          min-height: 100vh;
+          width: 100%;
+        }
+        .container {
+          max-width: 1120px;
+          margin: 0 auto;
+          padding: 0 24px;
+          width: 100%;
+        }
+        .nexion-header {
+          position: sticky;
+          top: 0;
+          z-index: 20;
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          background: rgba(6, 17, 36, 0.85);
+          border-bottom: 1px solid var(--border);
+        }
+        .nav {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          height: 72px;
+        }
+        .brand {
+          font-family: 'Montserrat', sans-serif;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+          font-size: 0.95rem;
+          color: var(--silver);
+          text-decoration: none;
+        }
+        .brand span { color: var(--gold); }
+        .nav-links {
+          display: flex;
+          gap: 28px;
+        }
+        .nav-links a {
+          color: var(--silver-muted);
+          text-decoration: none;
+          font-size: 0.9rem;
+          transition: color 0.2s ease;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .hero {
+          padding: 96px 0 72px;
+          text-align: center;
+        }
+        .motto {
+          font-family: 'Montserrat', sans-serif;
+          color: var(--gold);
+          letter-spacing: 0.24em;
+          font-size: 0.8rem;
+          text-transform: uppercase;
+          margin-bottom: 16px;
+          font-weight: 600;
+        }
+        .nexion-h1, .nexion-h2, .nexion-h3 {
+          font-family: 'Montserrat', sans-serif;
+          font-weight: 600;
+        }
+        .nexion-h1 {
+          font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+          line-height: 1.15;
+          margin-bottom: 20px;
+          color: var(--silver);
+        }
+        .hero p {
+          max-width: 660px;
+          margin: 0 auto 32px;
+          color: var(--silver-muted);
+          font-size: 1.02rem;
+        }
+        .btn {
+          display: inline-block;
+          padding: 12px 24px;
+          border-radius: 6px;
+          background: linear-gradient(135deg, #e2be71, var(--gold));
+          color: var(--navy);
+          font-weight: 600;
+          text-decoration: none;
+          border: 0;
+          cursor: pointer;
+          font-family: 'Inter', system-ui, sans-serif;
+          font-size: 0.95rem;
+          transition: filter 0.2s ease, transform 0.2s ease;
+        }
+        .btn:hover {
+          filter: brightness(1.06);
+          transform: translateY(-1px);
+        }
+        .nexion-section { padding: 72px 0; }
+        .section-title {
+          font-size: 1.65rem;
+          margin-bottom: 10px;
+          color: var(--silver);
+        }
+        .section-sub {
+          color: var(--silver-muted);
+          margin-bottom: 32px;
+        }
+        .grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+          gap: 20px;
+        }
+        .card {
+          background: var(--navy-elevated);
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 24px;
+          transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .card:hover {
+          border-color: rgba(212, 168, 79, 0.45);
+          transform: translateY(-2px);
+        }
+        .card h3 {
+          font-size: 1.05rem;
+          color: var(--gold);
+          margin-bottom: 10px;
+        }
+        .card p {
+          color: var(--silver-muted);
+          font-size: 0.94rem;
+        }
+        .nexion-form {
+          display: grid;
+          gap: 16px;
+          max-width: 640px;
+          background: var(--navy-elevated);
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 28px;
+        }
+        .nexion-label {
+          display: grid;
+          gap: 6px;
+          font-size: 0.88rem;
+          color: var(--silver-muted);
+        }
+        .nexion-input, .nexion-select, .nexion-textarea {
+          width: 100%;
+          padding: 11px 13px;
+          border-radius: 6px;
+          border: 1px solid var(--border);
+          background: var(--navy);
+          color: var(--silver);
+          font-family: inherit;
+          font-size: 0.95rem;
+        }
+        .nexion-input:focus, .nexion-select:focus, .nexion-textarea:focus {
+          outline: none;
+          border-color: var(--gold);
+        }
+        .alert {
+          padding: 12px 16px;
+          border-radius: 6px;
+          margin-bottom: 18px;
+          max-width: 640px;
+          border: 1px solid var(--border);
+          font-size: 0.92rem;
+        }
+        .alert.success {
+          background: rgba(212, 168, 79, 0.14);
+          color: var(--silver);
+          border-color: rgba(212, 168, 79, 0.4);
+        }
+        .alert.error {
+          background: rgba(220, 80, 80, 0.16);
+          color: #ffd4d4;
+          border-color: rgba(220, 80, 80, 0.4);
+        }
+        .nexion-footer {
+          border-top: 1px solid var(--border);
+          padding: 36px 0;
+          color: var(--silver-muted);
+          font-size: 0.88rem;
+        }
+        .footer-inner {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 16px;
+          align-items: center;
+        }
+        .gold-link {
+          color: var(--gold);
+          text-decoration: none;
+        }
+        .gold-link:hover { text-decoration: underline; }
+      `}</style>
+
+      {/* Sticky Translucent Header */}
+      <header className="nexion-header">
+        <div className="container nav">
+          <a className="brand" href="#top">
+            NEXION <span>INNOVATIONS</span>
+          </a>
+          <nav className="nav-links" aria-label="Primary Navigation">
+            <a href="#services">Solutions</a>
+            <a href="#contact">Consultation</a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="top">
+        {/* Hero Section */}
+        <section className="hero">
+          <div className="container">
+            <div className="motto">The Next Is Now</div>
+            <h1 className="nexion-h1">
+              Enterprise Systems Engineered for Global Scale
+            </h1>
+            <p>
+              Uniting Nexus precision and Zion ambition across software, financial infrastructure,
+              security, intelligence, and cloud architecture.
+            </p>
+            <a className="btn" href="#contact">
+              Request Consultation
+            </a>
+          </div>
+        </section>
+
+        {/* Core Capabilities Section */}
+        <section id="services" className="nexion-section">
+          <div className="container">
+            <h2 className="nexion-h2 section-title">Core Capabilities</h2>
+            <p className="section-sub">
+              Six focused technology practices built for reliability and long-term execution.
+            </p>
+            <div className="grid">
+              {SERVICES.map((service) => (
+                <article key={service.title} className="card">
+                  <h3 className="nexion-h3">{service.title}</h3>
+                  <p>{service.desc}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Consultation & Inquiries Section */}
+        <section id="contact" className="nexion-section">
+          <div className="container">
+            <h2 className="nexion-h2 section-title">Consultation &amp; Inquiries</h2>
+            <p className="section-sub">
+              Direct desk:{' '}
+              <a className="gold-link" href="mailto:nexioninnovations@gmail.com">
+                nexioninnovations@gmail.com
+              </a>
+            </p>
+
+            {status && (
+              <div className={`alert ${status.type}`} role="alert">
+                {status.text}
+              </div>
+            )}
+
+            <form className="nexion-form" onSubmit={handleSubmit} noValidate>
+              <label className="nexion-label">
+                Your Name
+                <input
+                  className="nexion-input"
+                  type="text"
+                  name="name"
+                  required
+                  placeholder="Alex Mercer"
+                  value={formState.name}
+                  onChange={handleChange}
+                />
+              </label>
+
+              <label className="nexion-label">
+                Work Email
+                <input
+                  className="nexion-input"
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="alex@company.com"
+                  value={formState.email}
+                  onChange={handleChange}
+                />
+              </label>
+
+              <label className="nexion-label">
+                Solution Interest
+                <select
+                  className="nexion-select"
+                  name="service"
+                  value={formState.service}
+                  onChange={handleChange}
+                >
+                  {SERVICES.map((service) => (
+                    <option key={service.title} value={service.title}>
+                      {service.title}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="nexion-label">
+                Project Brief
+                <textarea
+                  className="nexion-textarea"
+                  name="message"
+                  rows={4}
+                  required
+                  placeholder="Describe your goals, scope, or timeline..."
+                  value={formState.message}
+                  onChange={handleChange}
+                />
+              </label>
+
+              <button className="btn" type="submit">
+                Send Inquiry
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="nexion-footer">
+        <div className="container footer-inner">
+          <div>
+            <strong style={{ color: 'var(--silver)' }}>NEXION INNOVATIONS</strong> — The Next Is Now
+          </div>
+          <div>
+            <a className="gold-link" href="mailto:nexioninnovations@gmail.com">
+              nexioninnovations@gmail.com
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
